@@ -1,0 +1,252 @@
+[
+  {
+    "id": 1,
+    "name": "King's Cross",
+    "demand": 120
+  },
+  {
+    "id": 2,
+    "name": "Oxford Circus",
+    "demand": 150
+  },
+  {
+    "id": 3,
+    "name": "Victoria",
+    "demand": 130
+  },
+  {
+    "id": 4,
+    "name": "London Bridge",
+    "demand": 110
+  },
+  {
+    "id": 5,
+    "name": "Waterloo",
+    "demand": 145
+  },
+  {
+    "id": 6,
+    "name": "Paddington",
+    "demand": 135
+  },
+  {
+    "id": 7,
+    "name": "Liverpool Street",
+    "demand": 125
+  },
+  {
+    "id": 8,
+    "name": "Cannon Street",
+    "demand": 95
+  },
+  {
+    "id": 9,
+    "name": "Euston",
+    "demand": 115
+  },
+  {
+    "id": 10,
+    "name": "Charing Cross",
+    "demand": 100
+  },
+  {
+    "id": 11,
+    "name": "Elephant and Castle",
+    "demand": 85
+  },
+  {
+    "id": 12,
+    "name": "Brixton",
+    "demand": 90
+  },
+  {
+    "id": 13,
+    "name": "Clapham Junction",
+    "demand": 105
+  },
+  {
+    "id": 14,
+    "name": "Stratford",
+    "demand": 110
+  },
+  {
+    "id": 15,
+    "name": "Canary Wharf",
+    "demand": 140
+  },
+  {
+    "id": 16,
+    "name": "Greenwich",
+    "demand": 80
+  },
+  {
+    "id": 17,
+    "name": "Lewisham",
+    "demand": 75
+  },
+  {
+    "id": 18,
+    "name": "New Cross",
+    "demand": 70
+  },
+  {
+    "id": 19,
+    "name": "Peckham",
+    "demand": 85
+  },
+  {
+    "id": 20,
+    "name": "Camberwell",
+    "demand": 65
+  },
+  {
+    "id": 21,
+    "name": "Stockwell",
+    "demand": 80
+  },
+  {
+    "id": 22,
+    "name": "Vauxhall",
+    "demand": 95
+  },
+  {
+    "id": 23,
+    "name": "Battersea",
+    "demand": 90
+  },
+  {
+    "id": 24,
+    "name": "Wandsworth",
+    "demand": 70
+  },
+  {
+    "id": 25,
+    "name": "Tooting",
+    "demand": 75
+  },
+  {
+    "id": 26,
+    "name": "Balham",
+    "demand": 80
+  },
+  {
+    "id": 27,
+    "name": "Streatham",
+    "demand": 70
+  },
+  {
+    "id": 28,
+    "name": "Norwood",
+    "demand": 60
+  },
+  {
+    "id": 29,
+    "name": "Crystal Palace",
+    "demand": 65
+  },
+  {
+    "id": 30,
+    "name": "Bromley",
+    "demand": 75
+  },
+  {
+    "id": 31,
+    "name": "Croydon",
+    "demand": 100
+  },
+  {
+    "id": 32,
+    "name": "Wimbledon",
+    "demand": 90
+  },
+  {
+    "id": 33,
+    "name": "Putney",
+    "demand": 80
+  },
+  {
+    "id": 34,
+    "name": "Hammersmith",
+    "demand": 110
+  },
+  {
+    "id": 35,
+    "name": "Shepherd's Bush",
+    "demand": 95
+  },
+  {
+    "id": 36,
+    "name": "Notting Hill",
+    "demand": 85
+  },
+  {
+    "id": 37,
+    "name": "Bayswater",
+    "demand": 75
+  },
+  {
+    "id": 38,
+    "name": "Marylebone",
+    "demand": 90
+  },
+  {
+    "id": 39,
+    "name": "Camden",
+    "demand": 105
+  },
+  {
+    "id": 40,
+    "name": "Islington",
+    "demand": 95
+  },
+  {
+    "id": 41,
+    "name": "Hackney",
+    "demand": 85
+  },
+  {
+    "id": 42,
+    "name": "Bethnal Green",
+    "demand": 80
+  },
+  {
+    "id": 43,
+    "name": "Whitechapel",
+    "demand": 90
+  },
+  {
+    "id": 44,
+    "name": "Stepney",
+    "demand": 70
+  },
+  {
+    "id": 45,
+    "name": "Bow",
+    "demand": 75
+  },
+  {
+    "id": 46,
+    "name": "Mile End",
+    "demand": 80
+  },
+  {
+    "id": 47,
+    "name": "Poplar",
+    "demand": 70
+  },
+  {
+    "id": 48,
+    "name": "Woolwich",
+    "demand": 75
+  },
+  {
+    "id": 49,
+    "name": "Deptford",
+    "demand": 65
+  },
+  {
+    "id": 50,
+    "name": "Bermondsey",
+    "demand": 80
+  }
+]
