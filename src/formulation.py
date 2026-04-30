@@ -101,4 +101,4 @@ def formulate_problem(stations: List[Dict],
   A_ub = np.vstack([A_cov_ub, A_bin, A_fleet]) 
   b_ub = np.hstack([b_cov_ub, b_bin, b_fleet]) 
   # A_ub.shape = (n_s + n_r + 1, n_r) = (76, 25) for full data 
-  return {"c": c, "A_ub": A_ub, "b_ub": b_ub, "bounds": (0, 1)} 
+  return {"c": c, "A_ub": A_ub, "b_ub": b_ub, "bounds": [(0, 1)] * len(routes)} 
