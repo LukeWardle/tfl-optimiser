@@ -81,16 +81,16 @@ def _validate_inputs(c: np.ndarray,
     raise SolverError(f"c must be 1D, got shape {c.shape}")
   n = len(c)
   if A_ub.shape[1] != n:
-    raise SolveError(
+    raise SolverError(
       f"A_ub columns ({A_ub.shape[1]}) must match c length ({n})"
     )
   if len(b_ub) != A_ub.shape[0]:
-    raise SolveError(
+    raise SolverError(
       f"b_ub length ({len(b_ub)}) must match A_ub rows ({A_ub.shape[0]})"
     )
   if not np.isfinite(c).all():
-    raise SolveError("c contains NaN or inf - check cost data")
+    raise SolverError("c contains NaN or inf - check cost data")
   if not np.isfinite(A_ub).all():
-    raise SolveError("A_ub contains NaN or inf - check formulation")
+    raise SolverError("A_ub contains NaN or inf - check formulation")
   if not np.isfinite(b_ub).all():
-    raise SolveError("b_ub contains NaN or inf - check formulation")
+    raise SolverError("b_ub contains NaN or inf - check formulation")
