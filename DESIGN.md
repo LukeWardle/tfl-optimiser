@@ -11,7 +11,7 @@ Build cost vector c containing the daily operating cost for each of the 25 route
 Apply fleet constraint — no more than 15 routes selected
 Solve using scipy.optimize.linprog (LP relaxation — x_j in [0,1])
 Validate solution against all constraints after solving
-10 or more pytest tests covering all modules
+21 or more pytest tests covering all modules
 Professional README explaining the problem, approach, and results
 Written results report summarising selected routes and total daily cost
 
@@ -49,10 +49,10 @@ to be added to the solver.
 tfl_optimiser/
 ├── src/
 │   ├── __init__.py
-│   ├── data.py          — Load and validate stations.json and routes.json
-│   ├── formulation.py   — Build A_cov, cost vector c, fleet constraint
-│   ├── solver.py        — scipy.optimize.linprog wrapper
-│   └── validation.py    — Coverage, capacity, fleet checks
+│   ├── data.py             — Load and validate stations.json and routes.json
+│   ├── formulation.py      — Build A_cov, cost vector c, fleet constraint
+│   ├── solver.py           — scipy.optimize.linprog wrapper
+│   └── validation.py       — Coverage, capacity, fleet checks
 ├── tests/
 │   ├── __init__.py
 │   ├── test_data.py
@@ -61,12 +61,13 @@ tfl_optimiser/
 │   ├── test_validation.py
 │   └── test_integration.py
 ├── data/
-│   ├── stations.json    — 50 station records (id, name, demand)
-│   └── routes.json      — 25 route records (id, stations, cost, capacity)
-├── main.py              — Orchestration: load → formulate → solve → validate → report
-├── verify_formulation.py — Sanity check formulation before solving
-├── export_results.py    — Export results to CSV for stakeholders
-├── DESIGN.md            — This document
+|   ├── generate_routes.py  — Script to generate synthetic routes.json data.
+│   ├── stations.json       — 50 station records (id, name, demand)
+│   └── routes.json         — 25 route records (id, stations, cost, capacity)
+├── main.py                 — Orchestration: load → formulate → solve → validate → report
+├── verify_formulation.py   — Sanity check formulation before solving
+├── export_results.py       — Export results to CSV for stakeholders
+├── DESIGN.md               — This document
 ├── README.md
 └── requirements.txt
 4. Risks
@@ -83,6 +84,6 @@ Mitigation: validate all fields in data.py at load time — fail fast with clear
 All 50 active stations covered (validate_solution() returns valid=True)
 Fleet size is 15 or fewer routes selected
 Solver completes in under 10 seconds
-10 or more pytest tests passing
+21 or more pytest tests passing
 Professional README complete with LP formulation section
 Written results report complete
