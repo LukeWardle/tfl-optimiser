@@ -46,6 +46,7 @@ Note on 30-minute circuit constraint: routes exceeding 30 minutes are not includ
 in routes.json — this constraint is pre-enforced by the dataset and does not need
 to be added to the solver.
 3. Architecture
+```
 tfl_optimiser/
 ├── src/
 │   ├── __init__.py
@@ -70,6 +71,7 @@ tfl_optimiser/
 ├── DESIGN.md               — This document
 ├── README.md
 └── requirements.txt
+```
 4. Risks
 
 Infeasible solution: if any station has zero route coverage the solver will fail.
