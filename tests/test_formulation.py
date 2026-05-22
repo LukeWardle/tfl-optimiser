@@ -67,7 +67,7 @@ def test_formulate_problem_keys(sample_stations, sample_routes):
 def test_formulate_problem_shape(sample_stations, sample_routes):
   """A_ub must be (n_s + n_r + 1, n_r) = (6, 2) for sample data."""
   prob = formulate_problem(sample_stations, sample_routes, max_buses=2)
-  expected_rows = len(sample_stations) + len(sample_routes) + 1
+  expected_rows = len(sample_stations) + 1
   assert prob["A_ub"].shape == (expected_rows, 2), \
   f"Expected ({expected_rows},2), got {prob['A_ub'].shape}"
 

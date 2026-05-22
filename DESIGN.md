@@ -11,7 +11,7 @@ Build cost vector c containing the daily operating cost for each of the 25 route
 Apply fleet constraint — no more than 15 routes selected
 Solve using scipy.optimize.linprog (LP relaxation — x_j in [0,1])
 Validate solution against all constraints after solving
-21 or more pytest tests covering all modules
+22 pytest tests covering all modules
 Professional README explaining the problem, approach, and results
 Written results report summarising selected routes and total daily cost
 
@@ -37,7 +37,7 @@ Constraints:
 
 Coverage:  -A_cov @ x <= -1  (50 constraints, one per active station, negated for scipy)
 Fleet:      sum(x) <= 15      (1 constraint — max buses available)
-Bounds:     0 <= x_j <= 1    (25 bounds — LP relaxation)
+Bounds:     0 <= x_j <= 1    (handled by scipy bounds — not added to A_ub)
 
 Note on LP relaxation: x_j is allowed to be fractional rather than strictly 0 or 1.
 After solving, any route with x_j > 0.5 is treated as selected. This makes the
@@ -86,6 +86,6 @@ Mitigation: validate all fields in data.py at load time — fail fast with clear
 All 50 active stations covered (validate_solution() returns valid=True)
 Fleet size is 15 or fewer routes selected
 Solver completes in under 10 seconds
-21 or more pytest tests passing
+22 pytest tests passing
 Professional README complete with LP formulation section
 Written results report complete

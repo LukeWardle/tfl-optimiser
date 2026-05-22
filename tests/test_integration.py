@@ -22,7 +22,7 @@ def test_full_pipeline():
 
   # Formulate
   problem = formulate_problem(stations, routes, max_buses=15)
-  assert problem["A_ub"].shape == (76, 25)
+  assert problem["A_ub"].shape == (51, 25)
 
   # Solve
   result = solve_optimization(

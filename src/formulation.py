@@ -31,8 +31,11 @@ def build_coverage_matrix(stations: List[Dict],
   for j, route in enumerate(routes):
     for station_id in route["stations"]:
       i = station_id -1   # Convert 1-indexed ID to 0-indexed row
-      if 0 <= i < n_s:
-        A[i, j] = 1.0
+      if not (0 <= i < n_s):
+        raise ValueError(
+          f"Route {route['id']} references invalid station ID {station_id}"
+        )
+      A[i, j] = 1.0
   return A
 
 def build_cost_vector(routes: List[Dict]) -> np.ndarray:
@@ -79,8 +82,8 @@ def formulate_problem(stations: List[Dict],
  
   Returns dict with: 
     "c":      cost vector (n_routes,) 
-    "A_ub":   inequality constraint matrix (76, n_routes) 
-    "b_ub":   inequality bounds (76,) 
+    "A_ub":   inequality constraint matrix (51, n_routes) 
+    "b_ub":   inequality bounds (51,) 
     "bounds": (0, 1) — LP relaxation of binary variables 
   
   """ 
@@ -91,14 +94,11 @@ def formulate_problem(stations: List[Dict],
   A_cov_ub = -A_cov 
   b_cov_ub = -np.ones(len(stations), dtype=float) 
  
-  # Binary relaxation: x_j <= 1 
-  A_bin, b_bin = build_capacity_constraints(routes) 
- 
   # Fleet size: sum(x) <= max_buses 
   A_fleet, b_fleet = build_fleet_constraint(routes, max_buses) 
  
   # Stack all inequality constraints 
-  A_ub = np.vstack([A_cov_ub, A_bin, A_fleet]) 
-  b_ub = np.hstack([b_cov_ub, b_bin, b_fleet]) 
-  # A_ub.shape = (n_s + n_r + 1, n_r) = (76, 25) for full data 
+  A_ub = np.vstack([A_cov_ub, A_fleet]) 
+  b_ub = np.hstack([b_cov_ub, b_fleet]) 
+  # A_ub.shape = (n_s + n_r + 1, n_r) = (51, 25) for full data 
   return {"c": c, "A_ub": A_ub, "b_ub": b_ub, "bounds": [(0, 1)] * len(routes)} 

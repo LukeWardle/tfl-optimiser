@@ -6,6 +6,7 @@ Each stage exits cleanly on failure with an informative message.
 
 """ 
 import sys
+import numpy as np
 from src.data import load_stations, load_routes
 from src.formulation import formulate_problem
 from src.solver import solve_optimization, SolverError
@@ -26,7 +27,10 @@ def main() -> int:
     stations = load_stations()
     routes = load_routes()
     print(f"Loaded {len(stations)} stations, {len(routes)} routes")
-  except (FileNotFoundError, Exception) as e:
+  except FileNotFoundError as e:
+    print(f"Data file not found: {e}")
+    return 1
+  except Exception as e:
     print(f"Error loading data: {e}")
     return 1
   
@@ -74,6 +78,14 @@ def main() -> int:
   print(f"Buses used: {validation['buses_used']} / 15")
 
   selected = [j for j, x in enumerate(result["solution"]) if x > 0.5]
+  # Validate rounded binary solution
+  binary_solution = np.array([1.0 if x > 0.5 else 0.0 
+                              for x in result["solution"]])
+  binary_validation = validate_solution(binary_solution, stations, routes)
+  if not binary_validation["valid"]:
+    print("\nWARNING: rounded solution violates constraints:")
+    for v in binary_validation["violations"]:
+      print(f" - {v}")
   print(f"\nSelected routes ({len(selected)})")
 
   for j in selected[:10]:

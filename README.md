@@ -12,7 +12,7 @@
   | Buses Used        | 13 / 15              | 
   | Stations Covered  | 50 / 50 (100%)       | 
   | Solve Time        | 0.003 seconds        | 
-  | Tests             | 21 passing, 0 failed | 
+  | Tests             | 22 passing, 0 failed | 
    
   ## Problem Description 
    
@@ -35,9 +35,8 @@
   ~~~~
   minimise:     c^T @ x
   subject to:   -A_coverage @ x   <=  -1   (coverage, negated for scipy)
-                I_25 @ x          <=   1   (binary relaxation)
                 [1,...,1] @ x     <=  15   (fleet size)
-                0 <= x_j <= 1              (variable bounds)
+                0 <= x_j <= 1              (variable bounds, handled by scipy)
   ~~~~
   Solved using scipy.optimize.linprog with the HiGHS method. 
   Coverage matrix A is 50x25 with ~80% sparsity.
